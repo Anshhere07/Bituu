@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+
+    <!-- SEO & Page Title -->
+    <title>Happy Birthday, Pallavi 💖</title>
+    <meta name="description" content="A special birthday surprise created especially for Pallavi!">
+
+    <!-- Styles & Icons -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+</head>
+
+<body>
+
+    <!-- Animated Background Mesh & Hearts Container -->
+    <div class="mesh-bg"></div>
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Active Global Controls -->
+    <button class="sound-toggle" id="soundBtn" aria-label="Toggle music and sound effects"
+        data-muted="false">🔊</button>
+    <canvas id="effectsCanvas" style="position: fixed; inset: 0; pointer-events: none; z-index: 999;"></canvas>
+
+    <!-- Unified App Container -->
+    <div class="app-container">
+
+        <!-- ==========================================================================
+             PORTAL PAGE: YES / NO SURPRISE ENTRY
+             ========================================================================== -->
+        <section id="screenLanding" class="screen active">
+            <div class="portal-content">
+                <h1 class="portal-title">
+                    Happy Birthday,
+                    <span>Pallavi💕</span>
+                </h1>
+
+                <!-- Bear Chibi Illustration -->
+                <img src="bears.png" alt="Cute Birthday Chibi Bears Celebration" class="bears-illustration">
+
+                <p class="portal-caption">Are you excited for what's next?</p>
+
+                <div class="portal-actions">
+                    <button class="btn-yes" id="btnYes">Yes</button>
+                    <button class="btn-no" id="btnNo">No</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             RECIPIENT: BALLOON POPPING STAGE (Direct Surprise Entry)
+             ========================================================================== -->
+        <section id="screenBalloons" class="screen">
+            <div class="stage-header">
+                <span class="stage-subtitle">Stage 1 of 3</span>
+                <h2 class="stage-title">Pop all 5 balloons! 🎈</h2>
+                <div class="pop-counter" id="popCounter">0 / 5 Popped</div>
+            </div>
+
+            <!-- Sticked Balloons Grid Container -->
+            <div class="balloon-container" id="balloonContainer">
+                <div class="balloons-grid" id="balloonsGrid">
+                    <!-- Dynamic Sticked Balloon spots injected here by app.js -->
+                </div>
+            </div>
+
+            <div
+                style="position: absolute; bottom: 30px; left: 0; right: 0; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; pointer-events: none;">
+                Pop everything to unlock your birthday cake, Pallavi!
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             RECIPIENT: CANDLE BLOWING STAGE
+             ========================================================================== -->
+        <section id="screenCandles" class="screen">
+            <div class="stage-header">
+                <span class="stage-subtitle">Stage 2 of 3</span>
+                <h2 class="stage-title">Make a Birthday Wish! 🌟</h2>
+                <p
+                    style="color: var(--text-muted); font-size: 0.95rem; max-width: 320px; margin: 0 auto; font-weight: 600;">
+                    Blow into your microphone, or tap the flickering flames directly to blow out your candles!
+                </p>
+            </div>
+
+            <div class="cake-wrapper">
+                <div id="targetCakeIcon" style="width: 100%;"></div>
+
+                <!-- Single Large Candle in the center of the cake -->
+                <div class="candles-row">
+                    <div class="candle-unit large-candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sensor-pill">
+                <div class="sensor-indicator" id="sensorIndicator"
+                    style="background: rgba(255,255,255,0.2); box-shadow: none;"></div>
+                <span>Microphone sensor active</span>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             RECIPIENT: CAKE SLICING STAGE
+             ========================================================================== -->
+        <section id="screenSlice" class="screen">
+            <div class="stage-header">
+                <span class="stage-subtitle">Stage 3 of 3</span>
+                <h2 class="stage-title">Slice the Birthday Cake! 🔪</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem; font-weight: 600;">
+                    Drag or swipe horizontally across the cake to cut a slice!
+                </p>
+            </div>
+
+            <div class="cake-wrapper" style="cursor: crosshair;">
+                <!-- Slice Left/Right wrappers for animation -->
+                <div id="cakeSliceLeft"
+                    style="width: 50%; height: 100%; position: absolute; left: 0; transition: transform 0.8s ease; transform-origin: left bottom; overflow: hidden; display: flex; justify-content: flex-end; align-items: flex-end;">
+                    <div id="cakeSliceIcon"
+                        style="width: 200%; max-width: none; transform: translateX(25%); pointer-events: none;"></div>
+                </div>
+                <div id="cakeSliceRight"
+                    style="width: 50%; height: 100%; position: absolute; right: 0; transition: transform 0.8s ease; transform-origin: right bottom; overflow: hidden; display: flex; justify-content: flex-start; align-items: flex-end;">
+                    <div id="cakeSliceIconCopy"
+                        style="width: 200%; max-width: none; transform: translateX(-25%); pointer-events: none; opacity: 0;">
+                    </div>
+                </div>
+                <div id="sliceGuide" class="slice-guide">
+                    <div class="slice-line"></div>
+                </div>
+                <div class="swipe-hint-hand">👈</div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             RECIPIENT: CLOSE YOUR EYES WISH PAGE
+             ========================================================================== -->
+        <section id="screenWish" class="screen">
+            <div class="wish-message-container">
+                <h1 class="shimmer-text wish-main-title">Close Your Eyes...</h1>
+                <p class="wish-subtitle">and Make a Wish! 🌟</p>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             RECIPIENT: ROSE & SUNFLOWER BOUQUET PAGE
+             ========================================================================== -->
+        <section id="screenBouquet" class="screen">
+            <div class="bouquet-content">
+                <h2 class="stage-title">Your Rose & Sunflower Bouquet 💐</h2>
+                <p class="stage-subtitle" style="margin-bottom: 20px;">A special gift full of love and warmth</p>
+
+                <div class="bouquet-wrapper-inner">
+                    <!-- Bouquet Image -->
+                    <img src="bouquet.png" alt="Rose and Sunflower Bouquet" class="bouquet-illustration">
+
+                    <!-- Floating Love Badges -->
+                    <div class="love-badge top-left">Forever yours 💜</div>
+                    <div class="love-badge mid-left">You are my sunshine ☀️</div>
+                    <div class="love-badge bottom-left">I'm lucky to have you 🥺</div>
+                    <div class="love-badge top-right">You make my world beautiful</div>
+                    <div class="love-badge mid-right">Happy Birthday Pallavi 💕</div>
+                    <div class="love-badge bottom-right">You are my favorite person 💖</div>
+                </div>
+
+                <div class="bouquet-actions" style="margin-top: 30px; position: relative; z-index: 100;">
+                    <button class="btn-yes" id="btnContinue">Continue ➔</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             RECIPIENT: ENVELOPE COVER SCREEN
+             ========================================================================== -->
+        <section id="screenEnvelope" class="screen">
+            <div class="envelope-container">
+                <h2 class="letter-title" style="border: none; margin-bottom: 5px;">A Message From My Heart</h2>
+                <p class="stage-subtitle" style="margin-bottom: 30px;">Tap the envelope to open</p>
+
+                <div class="envelope" id="envelopeBox">
+                    <!-- The back of the envelope -->
+                    <div class="env-back">
+                        <svg viewBox="0 0 300 200" width="100%" height="100%">
+                            <rect width="300" height="200" fill="#faf6f0" rx="8" ry="8" stroke="#dfba6b" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <!-- The paper card inside -->
+                    <div class="env-paper">
+                        <span class="heart-pulse">💖</span>
+                        <p style="font-family: var(--font-handwritten); font-size: 1.25rem; font-weight: 700; color: #db2777; margin-top: 5px;">For Pallavi</p>
+                    </div>
+                    <!-- The front folds of the envelope -->
+                    <div class="env-front">
+                        <svg viewBox="0 0 300 200" width="100%" height="100%">
+                            <!-- Left fold -->
+                            <polygon points="0,0 150,100 0,200" fill="#faf6f0" stroke="#dfba6b" stroke-width="1.5"/>
+                            <!-- Right fold -->
+                            <polygon points="300,0 150,100 300,200" fill="#faf6f0" stroke="#dfba6b" stroke-width="1.5"/>
+                            <!-- Bottom fold -->
+                            <polygon points="0,200 150,95 300,200" fill="#faf6f0" stroke="#dfba6b" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <!-- The top flap folding down -->
+                    <div class="env-flap">
+                        <svg viewBox="0 0 300 200" width="100%" height="100%">
+                            <polygon points="0,0 150,105 300,0" fill="#fbc5d0" stroke="#dfba6b" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="envelope-hint" id="envelopeHint">TAP TO OPEN</div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             RECIPIENT: GORGEOUS UNVEILED LETTER
+             ========================================================================== -->
+        <section id="screenLetter" class="screen">
+            <div class="letter-panel">
+                <span class="shimmer-text"
+                    style="font-family: var(--font-heading); font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-bottom: 4px;">
+                    💖 Turning Beautiful! 💖
+                </span>
+                <h2 class="letter-title">Happy Birthday, Pallavi!</h2>
+
+                <div class="letter-content" id="letterText">Dearest Pallavi,
+
+                    Happy Birthday to the most amazing, beautiful, and wonderful girl in the universe! 💖
+
+                    Today is all about celebrating you and the sweet, lovable sparkle you bring into my life. Every
+                    single moment with you is like a beautiful dream come true.
+
+                    May your year be filled with endless laughter, magical moments, and all the happiness
+                    you truly deserve.
+
+                    You are my favorite person, today and forever.
+
+                    Happy Birthday, Pallavi! 💕</div>
+
+
+
+                <div class="letter-signature">Love, always ❤️</div>
+                <div class="letter-actions" style="margin-top: 25px; text-align: center; opacity: 0; transition: opacity 0.8s ease;" id="letterActions">
+                    <button class="btn-yes" id="btnLetterContinue">Continue ➔</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             RECIPIENT: 3D PHOTO GALLERY SCREEN
+             ========================================================================== -->
+        <section id="screenGallery" class="screen">
+            <div class="stage-header">
+                <span class="stage-subtitle">Special Moments Collection</span>
+                <h2 class="stage-title">A Glimpse of Your Beautiful Smiles 💖</h2>
+            </div>
+            
+            <div class="gallery-container">
+                <div class="gallery-track" id="galleryTrack">
+                    <!-- Dynamic Polaroid Cards loaded from shared Google Photos -->
+                </div>
+            </div>
+            
+            <div class="gallery-controls">
+                <button class="gallery-btn prev-btn" id="galleryPrev">❮</button>
+                <button class="gallery-btn next-btn" id="galleryNext">❯</button>
+            </div>
+            
+            <div class="gallery-counter" id="galleryCounter">1 / 18</div>
+        </section>
+
+    </div>
+
+    <!-- Lightbox Overlay for Enlarged Photos -->
+    <div id="lightboxOverlay" class="lightbox-overlay">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img id="lightboxImg" src="" alt="Enlarged Photo">
+        <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+
+    <!-- Scripts Injection -->
+    <script src="sound.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
