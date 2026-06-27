@@ -741,24 +741,26 @@ Happy Birthday, Pallavi! 💕`;
     // ==========================================================================
     let activeGalleryIndex = 0;
     const galleryPhotoUrls = [
-        "https://lh3.googleusercontent.com/pw/AP1GczMdYWieTgFqjvpy3mP5v16Jk6_aDgO30NzMixwTIZuIJ5-Kb1fSh1xLzoF8s_Z4pBqlKo_wpL2MSsfHkuowkB_kA6140yEXgdr1lq-nB7bEEGRi1GM=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczOe7DFvJmeaN9XHQdeL3-Gekd5R7J72mF9eeW_EFKIllkwtZjRT23uYwTPJ6C42NCH8N1qIoJwfsSgBUJgqGxmNZuMg-NycO1bshCkzH9iG4KxzK8U=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczOOaaDsR2kHFC-sVOtzGStl-ZExJb_NPAkjuIh4sxieTH5nqalEKabZwCWRH_FnvR-Z9zn3Aa9CnYj9R8MII1PKu_60WgyMWhjrztpjkiEP4lSArS0=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczOXEuHA3XERxgH6O5Miy9JXCko3Lm8dg_D0pOgx8gR7rO4sg6G3cYuaUI-pfs4Y6K_ypW1DfjgKVABHnKnt3DUhQfo9BESF3WRaYaC0GnIBb1FF3oI=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczMsS7oRSFavC50DxZJEFqC72Maat_wKrkgxDjRBparnjQBkvAW6GnpF5bhnXrFSqHx_f14xsdQAKRGqu-Yvz-tmrJdy2fa2qZ3DFljNYSJ3SZhGKfw=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczNorI9bqzwUbChjxvHNKAMfaONZSgePNwItGl6LPH6p8YZ3R1Gc-M2sDCRmsHSZ2V2wqBL22HxW0O3oSmobFHD--gBbIbo1xqEjRRnP6oS7jYCyXJE=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczOpL_K_NOElfL6llMNwUt23A3xsdz9YwJwuF54wrQ0grsks44ZhqMZgjbMvICJq-Q0t1bbT0z709e7wecjVukdFHV_dZCGgv67PhVJsPlDTcXXgmxE=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczMvd-WxMrpbvrfU3UP0GT1ikpTZTGRcfQ0hArtMcP79HBU19-kBr30SvJAAgW0QUjPKZB_25kvuLmUFiQKNk6-RFGiuNs3KLCSxIM7H8UYrXYXvkfE=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczMDrxnw2UE0p1Qg7xnJfQUo137M8KEoHwfT_dodV3iwYc812TVx5vlE2sqMzh3H8P1G0yVUMdI-yxJCoLeB3395Zxr8PImcoELYn8kb3V1TccGBeR4=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczNcaqGy-_VK01GOXPEeGB5H-UXBlRMCUErXDeGoKbWI6r3ta1hx76fdc6weUqi8_dZvmw8bhT9QokFNVbIotjzOOd3_SGnw1g_-9ShmIF8dLEolOoA=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczNumz2pzkZxy8BgD9MDZApVERf7vzrz7J5hRvDcQaPo-2e5incHLgqhs5WMpRQAHRcleIWfEIosjdeCQk7KxvFd6cFIbAjZBRe0pSlz_kWQsF7qHmc=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczO35_HCB35MKc-BzON4OslyQit5ekThFcLeAKBYAucSeEH1gN-MH0g2WRWjkid3kIwR_iNfvxwftYSM_WhlfK1s8YlW9uLfCKdJL69aflap-SniVqE=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczOIW-p1k38IwHZIQHzzHRwsbTDCX8OmE4DzzJh58koS39Tx_A5AQCNbhUpwUOUVnMumgNFJ8GpBvNA6dntZeqfV380o2wEb_d0dDpQ9CBcDgOlJ1ts=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczPfhAlWfBjdfm6KkF9fMB-GHzdWoTUFU3qU-41i_3yVBF-QfmBYVdcBiLFmFHoR5YnSyDDm4qzVJnFBKPtsKH7ExuLMlk3hX7r-ccDTMcR-dKOd-os=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczNSVP50f7iNfNZgzmFrhn8hlbV6t8ZxXkEuNcbUzPLMz5bGoPd9MGfseemDjrcX1rBSeV_XlE_moBbuqzUEmWDLw10YbfA0VFfoXkkNq-OfvE-dG-U=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczPkHtgz32EdzuxPTOlBdueAD6WlaZb6he9ea10JirtLRncVICMcO11MJG7ocWrvw8sSK6n48jlr6MYVQU_Vjfvs4Z7LXjlpcio1lkL5GvbEH0HFCSo=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczPVe_aPwzjUzMRMGlgOXq57AORjUCKg-v8MzNQ-TnRK8pfVyfiGoXez48X2lcftD7t2JCdokkm5zGuPsJcLDG4zj9CnxzFJd0Rz0FKOq9fLgLhcxP8=w800",
-        "https://lh3.googleusercontent.com/pw/AP1GczNsHR9xcUih8aTDuJA2GvMM0S4EjqDvhTXQYbHcFFqgmPhJ39dGN1FGrLM1YrPqHFdz-E5riipPhGfaWsUjQgOSSAISqo9iVsx-DYVtrdtrT_6a_eI=w800"
+        "images/photo1.jpg",
+        "images/photo2.jpg",
+        "images/photo3.jpg",
+        "images/photo4.jpg",
+        "images/photo5.jpg",
+        "images/photo6.jpg",
+        "images/photo7.jpg",
+        "images/photo8.jpg",
+        "images/photo9.jpg",
+        "images/photo10.jpg",
+        "images/photo11.jpg",
+        "images/photo12.jpg",
+        "images/photo13.jpg",
+        "images/photo14.jpg",
+        "images/photo15.jpg",
+        "images/photo16.jpg",
+        "images/photo17.jpg",
+        "images/photo18.jpg",
+        "images/photo19.jpg",
+        "images/photo20.jpg"
     ];
 
     const galleryCaptions = [
@@ -767,7 +769,8 @@ Happy Birthday, Pallavi! 💕`;
         "Simply stunning 💫", "Lovely vibes 💝", "Joyful moments 🥰",
         "Absolutely beautiful 🎀", "Sweet laugh 🥺", "Forever charming 💎",
         "Grace & elegance 🌷", "Sweet birthday girl 🎉", "Making the world brighter ☀️",
-        "Captivating look 🧸", "Love and light 🕯️", "Pallavi's magic 🪄"
+        "Captivating look 🧸", "Love and light 🕯️", "Pallavi's magic 🪄",
+        "My favorite view 🥺", "Cute and adorable 🌸"
     ];
 
     function startGalleryStage() {
